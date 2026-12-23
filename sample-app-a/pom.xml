@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>e6b7c036-5cfb-43ec-9cdd-2356260b91e0</groupId>
+	<artifactId>sample-app-a</artifactId>
+	<version>1.0.0-SNAPSHOT</version>
+	<packaging>mule-application</packaging>
+
+	<name>sample-app-a</name>
+
+	<parent>
+		<groupId>e6b7c036-5cfb-43ec-9cdd-2356260b91e0</groupId>
+		<artifactId>exchange-parent-pom</artifactId>
+		<version>1.0.0-beta.10</version>
+	</parent>
+
+	<properties>
+		<cloudhub2.generateDefaultPublicUrl>true</cloudhub2.generateDefaultPublicUrl>
+		<cloudhub2.objectStoreV2>true</cloudhub2.objectStoreV2>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.mule.connectors</groupId>
+			<artifactId>mule-http-connector</artifactId>
+			<classifier>mule-plugin</classifier>
+		</dependency>
+		<dependency>
+			<groupId>com.mulesoft.modules</groupId>
+			<artifactId>mule-secure-configuration-property-module</artifactId>
+			<classifier>mule-plugin</classifier>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-clean-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.mule.tools.maven</groupId>
+				<artifactId>mule-maven-plugin</artifactId>
+				<configuration>
+					<cloudhub2Deployment>
+						<properties combine.children="append">
+							<oauth.client_id>${oauth.client_id}</oauth.client_id>
+						</properties>
+						<secureProperties combine.children="append">
+							<oauth.client_secret>${oauth.client_secret}</oauth.client_secret>
+						</secureProperties>
+					</cloudhub2Deployment>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
